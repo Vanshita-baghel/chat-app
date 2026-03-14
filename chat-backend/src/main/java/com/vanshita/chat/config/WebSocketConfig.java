@@ -1,0 +1,34 @@
+package com.vanshita.chat.config;
+
+import java.net.http.WebSocket;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.messaging.simp.config.MessageBrokerRegistry;
+import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
+import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
+import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
+
+@Configuration
+@EnableWebSocketMessageBroker
+public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
+
+    @Override
+    public void configureMessageBroker(MessageBrokerRegistry config) {
+        config.enableSimpleBroker("/topic");        // /topic → Server sending TO clients
+        //SendTo("/topic/messages")
+        //This tells Spring:Broadcast this message to everyone subscribed to /topic/messages.
+        config.setApplicationDestinationPrefixes("/app");      // Client sending TO server
+        //Frontend → /app/sendMessage → Backend controller
+        //@MessageMapping("/sendMessage")
+	}
+
+
+    @Override
+    public void registerStompEndpoints(StompEndpointRegistry registry) {
+        registry.addEndpoint("/chat")               //ONLY for connection setup.    HTTP request is sent to /chat, Server upgrades it to WebSocket protocol,  Persistent connection is created ,STOMP protocol starts over that connection
+                .setAllowedOriginPatterns("http://localhost:5173")
+                .withSockJS();
+	}
+    
+}
