@@ -2,6 +2,7 @@ package com.vanshita.chat.config;
 
 import java.net.http.WebSocket;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
@@ -12,6 +13,9 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
+
+    @Value("${FRONTEND_URL:http://localhost:5173}")
+    private String frontendUrl;
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
@@ -27,7 +31,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/chat")               //ONLY for connection setup.    HTTP request is sent to /chat, Server upgrades it to WebSocket protocol,  Persistent connection is created ,STOMP protocol starts over that connection
-                .setAllowedOriginPatterns("http://localhost:5173")
+                .setAllowedOriginPatterns(frontendUrl)      //Allowing only frontend to connect to backend
                 .withSockJS();
 	}
     
