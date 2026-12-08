@@ -20,7 +20,7 @@ import com.vanshita.chat.repository.RoomRepository;
 
 @RestController
 @RequestMapping("/api/v1/rooms")
-@CrossOrigin("http://localhost:5173")
+// @CrossOrigin("http://localhost:5173")
 public class RoomController {
 
     @Autowired
