@@ -1,6 +1,8 @@
 WebChat – Real-Time Chat Application
 A real-time web chat application that allows users to create chat rooms, join existing rooms, and communicate through instant messaging.
 
+Live url: https://chat-app-frontend-ljpl.onrender.com/chat
+
 ## Application Screenshots
 
 ### 1. Home Screen
