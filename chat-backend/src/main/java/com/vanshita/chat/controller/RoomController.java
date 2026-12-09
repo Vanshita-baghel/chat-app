@@ -23,8 +23,11 @@ import com.vanshita.chat.repository.RoomRepository;
 // @CrossOrigin("http://localhost:5173")
 public class RoomController {
 
-    @Autowired
-    private RoomRepository roomRepository;
+    private final RoomRepository roomRepository;
+
+    RoomController(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
+    }
     
     //create room
     @PostMapping

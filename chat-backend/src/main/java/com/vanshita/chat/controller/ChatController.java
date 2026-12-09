@@ -20,8 +20,11 @@ import com.vanshita.chat.repository.RoomRepository;
 // @CrossOrigin("http://localhost:5173")
 public class ChatController {
 
-    @Autowired
-    private RoomRepository roomRepository;
+    private final RoomRepository roomRepository;
+
+    ChatController(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
+    }
 
     @MessageMapping("/sendMessage/{roomId}")   //   /pp/sendMessage/roomId
     @SendTo("/topic/room/{roomId}")    //subscribe
